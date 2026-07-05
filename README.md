@@ -34,6 +34,24 @@ Wgraj całą zawartość katalogu na dowolny hosting statyczny (home.pl, nazwa.p
 OVH, Netlify, Cloudflare Pages…). `.htaccess` włączy cache i kompresję na
 typowych hostingach Apache/LiteSpeed.
 
+### Indeksowanie w Google (WAŻNE dla wersji tymczasowej)
+
+Żeby Google **nie zaindeksował** tymczasowego adresu (np. `github.io`) i nie osłabił
+docelowej domeny, strona buduje się w dwóch trybach:
+
+```bash
+python3 build.py --staging      # wersja tymczasowa: noindex (github.io)
+python3 build.py --production   # docelowa domena reh-abi.pl: index
+```
+
+Aktualnie repo jest w trybie **--staging** (`<meta name="robots" content="noindex, follow">`)
+— strona na GitHub Pages jest widoczna dla ludzi, ale niewidoczna dla wyszukiwarki.
+`robots.txt` celowo pozwala na crawl, żeby Google odczytał znacznik `noindex`
+(sam `Disallow` nie gwarantuje wykluczenia z indeksu).
+
+**Przed publikacją na własnej domenie** uruchom `python3 build.py --production`,
+zacommituj i dopiero wtedy zgłoś stronę w Google Search Console.
+
 ### Po zakupie domeny — do podmiany
 
 Wszędzie przyjęto adres `https://reh-abi.pl/`. Jeśli domena będzie inna, podmień w:
@@ -41,7 +59,8 @@ Wszędzie przyjęto adres `https://reh-abi.pl/`. Jeśli domena będzie inna, pod
 - `index.html` — `<link rel="canonical">`, tagi `og:*`, `twitter:*`, JSON-LD (`url`, `@id`, `image`),
 - `polityka-prywatnosci.html` — `<link rel="canonical">`,
 - `robots.txt` — adres sitemapy,
-- `sitemap.xml` — adres `<loc>`.
+- `sitemap.xml` — adres `<loc>`,
+- uruchom `python3 build.py --production` (przełącza `robots` na `index`).
 
 ## Zdjęcia i licencje
 
