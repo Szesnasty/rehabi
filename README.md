@@ -60,11 +60,16 @@ Wszędzie przyjęto adres `https://reh-abi.pl/`. Jeśli domena będzie inna, pod
 2. **Cennik** — celowo brak cen; FAQ kieruje pytania o cenę na telefon (konwersja).
 3. **Godziny otwarcia i adres** — zebrane z katalogów online (lipiec 2026):
    ul. Brukowa 24 lok. 56 (starsze wpisy podawały Mickiewicza 14 lok. 17) — potwierdź.
+   Dane kontaktowe (adres, tel. 509 137 794, e-mail rehabigael@gmail.com) zweryfikowane
+   z oficjalnym profilem na Facebooku.
+6. **Instagram** — profil na Facebooku linkuje do Instagrama, ale handle nie jest
+   publicznie widoczny. Podaj nazwę profilu, a dodam ikonę/link w kontakcie i stopce.
 4. **Współrzędne geo** — po założeniu/przejęciu wizytówki Google Business Profile
    warto dodać do JSON-LD w `index.html` (obok `hasMap`) blok
    `"geo": {"@type": "GeoCoordinates", "latitude": …, "longitude": …}`
    z dokładnymi współrzędnymi z Google Maps.
-5. **Opinie** — na stronie są parafrazy prawdziwych opinii ze ZnanyLekarz (5,0/5).
+5. **Opinie** — sygnał zaufania oparty na oficjalnym Facebooku (100% poleca, 24 opinie)
+   oraz ZnanyLekarz (5,0/5). Cytaty to parafrazy prawdziwych opinii ze ZnanyLekarz.
    Jeśli pacjenci wyrażą zgodę, warto dodać imiona/inicjały i daty — wyglądają
    wtedy bardziej autentycznie. Nie wymyślaj ich.
 
